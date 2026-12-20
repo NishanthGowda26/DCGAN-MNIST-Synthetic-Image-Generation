@@ -369,6 +369,7 @@ def classify_images(images, classifier):
 
     return labels, confidence
 
+
 # =========================================================
 # DISPLAY IMAGE GALLERY
 # =========================================================
@@ -393,11 +394,15 @@ def display_gallery(images, labels=None, confidence=None):
                 255
             ).astype("uint8")
 
-            st.markdown('<div class="digit-card">', unsafe_allow_html=True)
+            st.markdown(
+                '<div class="digit-card">',
+                unsafe_allow_html=True
+            )
 
+            # Compatible with Streamlit 1.41.1
             st.image(
                 image_array,
-                width="stretch",
+                use_column_width=True,
                 clamp=True
             )
 
@@ -408,10 +413,11 @@ def display_gallery(images, labels=None, confidence=None):
                     unsafe_allow_html=True
                 )
 
-                st.markdown(
-                    f'<div class="digit-confidence">Classifier confidence: {confidence[i]:.1f}%</div>',
-                    unsafe_allow_html=True
-                )
+                if confidence is not None:
+                    st.markdown(
+                        f'<div class="digit-confidence">Classifier confidence: {confidence[i]:.1f}%</div>',
+                        unsafe_allow_html=True
+                    )
 
             else:
 
@@ -420,7 +426,11 @@ def display_gallery(images, labels=None, confidence=None):
                     unsafe_allow_html=True
                 )
 
-            st.markdown('</div>', unsafe_allow_html=True)
+            st.markdown(
+                '</div>',
+                unsafe_allow_html=True
+            )
+
 
 # =========================================================
 # TRAIN DCGAN

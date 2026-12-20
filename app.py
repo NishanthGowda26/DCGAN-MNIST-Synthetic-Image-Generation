@@ -1,4 +1,4 @@
-
+import matplotlib.pyplot as plt
 import os
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
 
@@ -955,7 +955,15 @@ with tab4:
             "Discriminator Loss": history[:, 1]
         }
 
-        st.line_chart(chart_data)
+        fig, ax = plt.subplots(figsize=(10, 5))
+        ax.plot(history[:, 0], label="Generator Loss", marker="o")
+        ax.plot(history[:, 1], label="Discriminator Loss", marker="s")
+        ax.set_xlabel("Epoch")
+        ax.set_ylabel("Loss")
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+        st.pyplot(fig)
+        plt.close(fig)
 
         st.caption(
             "Loss values show how the two networks behaved during training. "

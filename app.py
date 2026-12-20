@@ -534,7 +534,7 @@ def train_dcgan(epochs, batches, progress, status, preview):
 
         preview.image(
             np.clip((preview_images + 1) / 2, 0, 1),
-            caption=f"Generated samples after epoch {epoch + 1}",
+            caption=[f"Sample {i + 1}" for i in range(len(preview_images))],
             clamp=True
         )
 

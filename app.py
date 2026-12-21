@@ -402,7 +402,7 @@ def display_gallery(images, labels=None, confidence=None):
             # Compatible with Streamlit 1.41.1
             st.image(
                 image_array,
-                use_column_width=True,
+                use_container_width=True,
                 clamp=True
             )
 

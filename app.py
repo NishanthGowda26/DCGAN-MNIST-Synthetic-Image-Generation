@@ -310,7 +310,7 @@ with st.sidebar:
         "Complete training epochs",
         min_value=1,
         max_value=50,
-        value=20,
+        value=2,
         help="One complete epoch processes the full 60,000-image MNIST training set.",
     )
     st.caption("Each epoch contains approximately 468 batches of 128 images.")

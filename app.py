@@ -397,7 +397,7 @@ def display_gallery(images, labels=None, confidence=None):
 
             st.image(
                 image_array,
-                width="stretch",
+                width=180,
                 clamp=True
             )
 
